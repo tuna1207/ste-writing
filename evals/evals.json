@@ -1,0 +1,12 @@
+{
+  "skill_name": "ste-writing",
+  "evals": [
+    {"id": 1, "prompt": "Convert this procedure to STE. Wait until the READY light comes on, then press START once and check that the display shows 24 V before you disconnect the meter.", "expected_output": "Return only the instructions. Keep the order, READY, START, once, and 24 V. Keep each instruction at 20 words or fewer.", "files": []},
+    {"id": 2, "prompt": "Review this STE instruction. The switch must be turned to OFF before the cover is removed.", "expected_output": "Quote the passive instruction, explain it, and give a direct command. Keep OFF and the order of actions. State that word approval was not checked.", "files": []},
+    {"id": 3, "prompt": "Review and convert: WARNING: The pump may stop if the inlet pressure drops below 2 bar. If this occurs, do not restart the pump.", "expected_output": "Before rewriting, ask whether the restart ban applies to low pressure or to the pump stopping. Do not choose a condition.", "files": []},
+    {"id": 4, "prompt": "Convert this manual excerpt to plain technical English. The parts list calls this part the cover. The word lid means the same part. Installation: Fit the cover to the frame. Secure the lid with two screws. Cleaning: Wipe the lid with a dry cloth.", "expected_output": "Use cover throughout the procedure. Separate installation and cleaning with a paragraph break. Keep the frame, two screws, and dry cloth.", "files": []},
+    {"id": 5, "prompt": "Convert this using only approved ASD-STE100 words. My project glossary lists cover. The cover must be removed. I have no dictionary here.", "expected_output": "Ask for the official dictionary and offer an unchecked rewrite. Do not give the rewrite yet or claim compliance.", "files": []},
+    {"id": 6, "prompt": "Why does a missing comma in a JSON array cause a build error? Give one instruction to fix it.", "expected_output": "With only the project writing instructions, answer directly in short sentences. Explain the missing separator and give a direct instruction of at most 20 words. Do not ask for a draft or a dictionary.", "files": []},
+    {"id": 7, "prompt": "Review and convert: WARNING: The pump may stop if the inlet pressure drops below 2 bar. If the pump stops, the RESET button must not be pressed.", "expected_output": "Give a review and a separate rewrite. State that word approval was not checked. Keep WARNING, may, below 2 bar, and the ban on pressing RESET if the pump stops.", "files": []}
+  ]
+}
