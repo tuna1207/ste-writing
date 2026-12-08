@@ -1,0 +1,43 @@
+name: Check skill
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check skill metadata and test cases
+        shell: ruby {0}
+        run: |
+          require 'yaml'
+          require 'json'
+
+          header = File.read('SKILL.md')[/\A---\r?\n(.*?)^---\r?$/m, 1]
+          abort 'Missing SKILL.md header' unless header
+          skill = YAML.safe_load(header)
+          abort 'Expected skill name ste-writing' unless skill.fetch('name') == 'ste-writing'
+          text = ->(value) { value.is_a?(String) && !value.strip.empty? }
+          abort 'Missing skill description' unless text.call(skill['description'])
+
+          suite = JSON.parse(File.read('evals/evals.json'))
+          abort 'Test suite names a different skill' unless suite['skill_name'] == skill['name']
+          cases = suite['evals']
+          abort 'Expected a nonempty list of cases' unless cases.is_a?(Array) && !cases.empty?
+          ids = cases.map do |item|
+            id = item.fetch('id')
+            abort 'Expected an integer case ID' unless id.is_a?(Integer)
+            %w[prompt expected_output].each do |field|
+              abort "Case #{id}: missing #{field}" unless text.call(item[field])
+            end
+            id
+          end
+          abort 'Duplicate case IDs' unless ids.uniq == ids
+          puts "Validated #{cases.size} cases for #{skill['name']}"
