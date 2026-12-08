@@ -14,6 +14,24 @@ To install the skill for your user account across projects, add `-g` to the comm
 
 Optional: If your agent reads `AGENTS.md`, copy the [Writing section](AGENTS.md#writing) into your project's `AGENTS.md`. This applies the writing rules to every reply.
 
+### Claude Code
+
+To install the skill for Claude Code across all your projects, run:
+
+```sh
+npx skills add tuna1207/ste-writing --agent claude-code -g
+```
+
+For one project only, omit `-g` and run the command from that project's directory.
+
+In Claude Code, try:
+
+```text
+/ste-writing Convert: The switch must be turned to OFF before the cover is removed.
+```
+
+To use the writing style in every reply, copy the [writing rules](AGENTS.md#writing) into your project's `CLAUDE.md`.
+
 ## Review or convert text
 
 | Request | Result |
