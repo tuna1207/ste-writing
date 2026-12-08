@@ -2,16 +2,17 @@
 
 Use `ste-writing` to review or rewrite technical English with ASD-STE100 writing principles. It keeps warnings, conditions, units, and labels intact. If a rewrite could change the meaning, the skill asks for clarification.
 
-## Install in Pi
+## Install
 
-From your project directory, run these commands with a GitHub CLI account that can read this private repository:
+From your project directory, run:
 
 ```sh
-mkdir -p .agents/skills
-gh repo clone tuna1207/ste-writing .agents/skills/ste-writing
+npx skills add tuna1207/ste-writing
 ```
 
-Run `/reload` in Pi. To use the writing rules in every reply, add the [Writing section](AGENTS.md#writing) to your project's `AGENTS.md`.
+To install the skill for your user account across projects, add `-g` to the command.
+
+Optional: If your agent reads `AGENTS.md`, copy the [Writing section](AGENTS.md#writing) into your project's `AGENTS.md`. This applies the writing rules to every reply.
 
 ## Review or convert text
 
@@ -21,11 +22,7 @@ Run `/reload` in Pi. To use the writing rules in every reply, add the [Writing s
 | **Convert** | Returns only the rewritten text. |
 | **Review and convert** | Gives the review, then the complete rewrite. |
 
-For example, enter this request in Pi:
-
-```text
-/skill:ste-writing Convert: The switch must be turned to OFF before the cover is removed.
-```
+Example request: **Use ste-writing to convert this instruction: The switch must be turned to OFF before the cover is removed.**
 
 Example result: **Turn the switch to OFF before you remove the cover.**
 
